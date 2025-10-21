@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camikaze - Portafolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 50%, #e3f2fd 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px 40px;
+        }
+        
+        .header-btn {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 50;
+        }
+        
+        .btn {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            color: #9c27b0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+        
+        .modal {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .modal-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #9c27b0;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-btn:hover {
+            color: #666;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 8px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 15px;
+            border: 2px solid #e1bee7;
+            outline: none;
+            transition: all 0.3s;
+            font-size: 15px;
+        }
+        
+        .form-input:focus {
+            border-color: #ba68c8;
+            box-shadow: 0 0 0 4px rgba(156, 39, 176, 0.1);
+        }
+        
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, #ba68c8 0%, #f48fb1 100%);
+            color: white;
+            padding: 14px;
+            border-radius: 15px;
+            border: none;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(156, 39, 176, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(156, 39, 176, 0.4);
+        }
+        
+        .profile-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .profile-img-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 24px;
+        }
+        
+        .profile-img-container {
+            width: 192px;
+            height: 192px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border: 8px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .upload-btn {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: transform 0.3s;
+            border: none;
+        }
+        
+        .upload-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .upload-btn i {
+            color: #9c27b0;
+            font-size: 20px;
+        }
+        
+        .profile-name {
+            font-size: 40px;
+            font-weight: bold;
+            color: #9c27b0;
+            margin-top: 24px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            margin-bottom: 60px;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #9c27b0;
+        }
+        
+        .edit-btn {
+            background: none;
+            border: none;
+            color: #ba68c8;
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .edit-btn:hover {
+            color: #9c27b0;
+        }
+        
+        .about-text {
+            color: #555;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        
+        .textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 15px;
+            border: 2px solid #e1bee7;
+            outline: none;
+            transition: all 0.3s;
+            font-size: 15px;
+            font-family: inherit;
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .textarea:focus {
+            border-color: #ba68c8;
+            box-shadow: 0 0 0 4px rgba(156, 39, 176, 0.1);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn-save {
+            background: linear-gradient(135deg, #ba68c8 0%, #f48fb1 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 15px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(156, 39, 176, 0.3);
+        }
+        
+        .btn-cancel {
+            padding: 10px 20px;
+            border-radius: 15px;
+            border: none;
+            background: #e0e0e0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-cancel:hover {
+            background: #d0d0d0;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+        
+        .social-btn {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-btn:hover {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            transform: scale(1.1);
+        }
+        
+        .social-btn i {
+            font-size: 28px;
+        }
+        
+        .instagram { color: #e4405f; }
+        .tiktok { color: #9c27b0; }
+        .email { color: #2196f3; }
+        
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .gallery-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #9c27b0;
+        }
+        
+        .btn-add-photos {
+            background: linear-gradient(135deg, #ba68c8 0%, #f48fb1 100%);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(156, 39, 176, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .btn-add-photos:hover {
+            box-shadow: 0 15px 35px rgba(156, 39, 176, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        
+        .gallery-item {
+            position: relative;
+        }
+        
+        .gallery-img-wrapper {
+            aspect-ratio: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .delete-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #f44336;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+        }
+        
+        .gallery-item:hover .delete-btn {
+            opacity: 1;
+        }
+        
+        .delete-btn:hover {
+            background: #d32f2f;
+        }
+        
+        .empty-gallery {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+            font-size: 18px;
+        }
+        
+        .footer {
+            text-center;
+            margin-top: 80px;
+            padding-bottom: 40px;
+        }
+        
+        .footer-text {
+            color: #ba68c8;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .profile-name {
+                font-size: 32px;
+            }
+            
+            .card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Header con botón Admin -->
+    <div class="header-btn">
+        <button id="adminBtn" class="btn">Admin</button>
+        <button id="logoutBtn" class="btn hidden">
+            <i class="fas fa-sign-out-alt"></i>
+            Cerrar Sesión
+        </button>
+    </div>
+
+    <!-- Modal de Login -->
+    <div id="loginModal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Iniciar Sesión</h2>
+                <button id="closeModal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div>
+                <div class="form-group">
+                    <label class="form-label">Correo</label>
+                    <input type="email" id="emailInput" class="form-input" placeholder="tu@email.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Contraseña</label>
+                    <input type="password" id="passwordInput" class="form-input" placeholder="••••••••">
+                </div>
+                <button id="loginBtn" class="btn-primary">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="container">
+        <!-- Foto de Perfil -->
+        <div class="profile-section">
+            <div class="profile-img-wrapper">
+                <div class="profile-img-container">
+                    <img id="profileImg" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop" alt="Profile" class="profile-img">
+                </div>
+                <label id="profileUploadBtn" class="upload-btn hidden">
+                    <i class="fas fa-plus"></i>
+                    <input type="file" id="profileInput" accept="image/*" style="display: none;">
+                </label>
+            </div>
+            <h1 class="profile-name">Camikaze</h1>
+        </div>
+
+        <!-- Sobre Mí -->
+        <div class="card" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+            <div class="card-header">
+                <h2 class="card-title">Sobre Mí</h2>
+                <button id="editAboutBtn" class="edit-btn hidden">
+                    <i class="fas fa-edit"></i>
+                </button>
+            </div>
+            <p id="aboutText" class="about-text">¡Hola! Soy una persona creativa apasionada por la fotografía y el arte visual. Me encanta capturar momentos únicos y compartir mi visión del mundo a través de mis imágenes.</p>
+            <div id="aboutEdit" class="hidden">
+                <textarea id="aboutTextarea" class="textarea"></textarea>
+                <div class="btn-group">
+                    <button id="saveAboutBtn" class="btn-save">
+                        <i class="fas fa-save"></i>
+                        Guardar
+                    </button>
+                    <button id="cancelAboutBtn" class="btn-cancel">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Redes Sociales -->
+        <div class="social-links">
+            <a href="https://www.instagram.com/camikaze_16" target="_blank" class="social-btn">
+                <i class="fab fa-instagram instagram"></i>
+            </a>
+            <a href="#" class="social-btn">
+                <i class="fab fa-tiktok tiktok"></i>
+            </a>
+            <a href="mailto:bombaexplosiva@gmail.com" class="social-btn">
+                <i class="fas fa-envelope email"></i>
+            </a>
+        </div>
+
+        <!-- Catálogo -->
+        <div>
+            <div class="gallery-header">
+                <h2 class="gallery-title">Mi Catálogo</h2>
+                <label id="addPhotosBtn" class="btn-add-photos hidden">
+                    <i class="fas fa-plus"></i>
+                    Agregar Fotos
+                    <input type="file" id="galleryInput" accept="image/*" multiple style="display: none;">
+                </label>
+            </div>
+            
+            <div id="gallery" class="gallery-grid">
+                <!-- Imágenes de ejemplo -->
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&h=800&fit=crop" alt="Gallery" class="gallery-img">
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&h=800&fit=crop" alt="Gallery" class="gallery-img">
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800&h=800&fit=crop" alt="Gallery" class="gallery-img">
+                    </div>
+                </div>
+            </div>
+
+            <div id="emptyGallery" class="empty-gallery hidden">
+                <p>No hay fotos aún. ¡Agrega algunas!</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p class="footer-text">© 2025 Camikaze. Todos los derechos reservados.</p>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_EMAIL = 'bombaexplosiva@gmail.com';
+        const ADMIN_PASSWORD = 'Camikaze@16';
+        
+        let isLoggedIn = false;
+        let galleryImages = [];
+
+        // Elementos del DOM
+        const adminBtn = document.getElementById('adminBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const loginModal = document.getElementById('loginModal');
+        const closeModal = document.getElementById('closeModal');
+        const loginBtn = document.getElementById('loginBtn');
+        const emailInput = document.getElementById('emailInput');
+        const passwordInput = document.getElementById('passwordInput');
+        
+        const profileUploadBtn = document.getElementById('profileUploadBtn');
+        const profileInput = document.getElementById('profileInput');
+        const profileImg = document.getElementById('profileImg');
+        
+        const editAboutBtn = document.getElementById('editAboutBtn');
+        const aboutText = document.getElementById('aboutText');
+        const aboutEdit = document.getElementById('aboutEdit');
+        const aboutTextarea = document.getElementById('aboutTextarea');
+        const saveAboutBtn = document.getElementById('saveAboutBtn');
+        const cancelAboutBtn = document.getElementById('cancelAboutBtn');
+        
+        const addPhotosBtn = document.getElementById('addPhotosBtn');
+        const galleryInput = document.getElementById('galleryInput');
+        const gallery = document.getElementById('gallery');
+        const emptyGallery = document.getElementById('emptyGallery');
+
+        // Abrir modal de login
+        adminBtn.addEventListener('click', () => {
+            loginModal.classList.remove('hidden');
+        });
+
+        // Cerrar modal
+        closeModal.addEventListener('click', () => {
+            loginModal.classList.add('hidden');
+        });
+
+        // Cerrar modal al hacer click fuera
+        loginModal.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.classList.add('hidden');
+            }
+        });
+
+        // Login
+        loginBtn.addEventListener('click', () => {
+            if (emailInput.value === ADMIN_EMAIL && passwordInput.value === ADMIN_PASSWORD) {
+                isLoggedIn = true;
+                loginModal.classList.add('hidden');
+                adminBtn.classList.add('hidden');
+                logoutBtn.classList.remove('hidden');
+                profileUploadBtn.classList.remove('hidden');
+                editAboutBtn.classList.remove('hidden');
+                addPhotosBtn.classList.remove('hidden');
+                emailInput.value = '';
+                passwordInput.value = '';
+                updateGalleryDeleteButtons();
+            } else {
+                alert('Correo o contraseña incorrectos');
+            }
+        });
+
+        // Enter para login
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') loginBtn.click();
+        });
+
+        // Logout
+        logoutBtn.addEventListener('click', () => {
+            isLoggedIn = false;
+            adminBtn.classList.remove('hidden');
+            logoutBtn.classList.add('hidden');
+            profileUploadBtn.classList.add('hidden');
+            editAboutBtn.classList.add('hidden');
+            addPhotosBtn.classList.add('hidden');
+            aboutEdit.classList.add('hidden');
+            aboutText.classList.remove('hidden');
+            updateGalleryDeleteButtons();
+        });
+
+        // Cambiar foto de perfil
+        profileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    profileImg.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Editar "Sobre Mí"
+        editAboutBtn.addEventListener('click', () => {
+            aboutTextarea.value = aboutText.textContent;
+            aboutText.classList.add('hidden');
+            aboutEdit.classList.remove('hidden');
+        });
+
+        saveAboutBtn.addEventListener('click', () => {
+            aboutText.textContent = aboutTextarea.value;
+            aboutText.classList.remove('hidden');
+            aboutEdit.classList.add('hidden');
+        });
+
+        cancelAboutBtn.addEventListener('click', () => {
+            aboutText.classList.remove('hidden');
+            aboutEdit.classList.add('hidden');
+        });
+
+        // Agregar fotos a la galería
+        galleryInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    addImageToGallery(event.target.result);
+                };
+                reader.readAsDataURL(file);
+            });
+            galleryInput.value = '';
+        });
+
+        function addImageToGallery(src) {
+            const id = Date.now() + Math.random();
+            galleryImages.push({ id, src });
+            
+            const div = document.createElement('div');
+            div.className = 'gallery-item';
+            div.dataset.id = id;
+            div.innerHTML = `
+                <div class="gallery-img-wrapper">
+                    <img src="${src}" alt="Gallery" class="gallery-img">
+                </div>
+                <button class="delete-btn" onclick="deleteImage(${id})">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            gallery.appendChild(div);
+            
+            if (isLoggedIn) {
+                div.querySelector('.delete-btn').style.opacity = '0';
+            }
+            
+            emptyGallery.classList.add('hidden');
+        }
+
+        function deleteImage(id) {
+            galleryImages = galleryImages.filter(img => img.id !== id);
+            const element = document.querySelector(`[data-id="${id}"]`);
+            if (element) element.remove();
+            
+            if (gallery.children.length === 0) {
+                emptyGallery.classList.remove('hidden');
+            }
+        }
+
+        function updateGalleryDeleteButtons() {
+            const deleteButtons = document.querySelectorAll('.delete-btn');
+            deleteButtons.forEach(btn => {
+                if (isLoggedIn) {
+                    btn.style.display = 'flex';
+                } else {
+                    btn.style.display = 'none';
+                }
+            });
+        }
+
+        // Hacer deleteImage global
+        window.deleteImage = deleteImage;
+    </script>
+</body>
+</html>
